@@ -44,11 +44,26 @@ const key=q=>q[0]+'|'+q[1];
 const isBad=(id,q)=>bad.some(b=>b.c===id&&b.k===key(q)),okQ=(id,l)=>bankOf(id)[l].filter(q=>!isBad(id,q));
 const fresh=(id,l)=>okQ(id,l).filter(q=>!(seen[id]||[]).includes(key(q)));
 const left=id=>GEN[id]?99:Math.min(...LV.map(l=>Math.floor(fresh(id,l).length/2)));
-function mark(id,q){if(GEN[id])return;(seen[id]??=[]).includes(key(q))||seen[id].push(key(q));store.set('seen',seen)}
+/* نفس المعلومة بصيغة ثانية أو بفئة ثانية: إذا طلعت وحدة ما تطلع أختها */
+const STOPW=new Set('مين وش كم اي من في على عن هو هي اللي الي ايش ولا او يا كان كانت اسم باسم بعد قبل مع كل فيه لها له ايهم نبي'.split(' '));
+const bare=w=>w.length>4?w.replace(/^(وال|بال|لل|ال|ب|ل)/,''):w.replace(/^ال/,'');
+const words=t=>[...new Set(norm(String(t??'').replace(/\(.*?\)/g,'')).replace(/[^ء-يa-z0-9 ]+/g,' ').split(' ').filter(w=>w&&!STOPW.has(w)).map(bare))];
+let twI=null;
+const twK=()=>{if(twI)return twI;twI=new Map();for(const c of CATS){if(c.kind!=='text'&&c.kind!=='tf'||['prov','juz','opp','seq','area'].includes(c.id))continue;for(const l of LV)for(const q of bankOf(c.id)[l]){const e={id:c.id,q,w:words(q[0]),a:words(q[1])};if(e.a.length)for(const w of e.a)twI.has(w)?twI.get(w).push(e):twI.set(w,[e])}}return twI};
+const inn=(a,b)=>a.length>0&&a.every(w=>b.includes(w)),nums=a=>a.filter(w=>/^\d+$/.test(w)).sort().join();
+function twins(id,q){if(!CATS.some(c=>c.id===id&&(c.kind==='text'||c.kind==='tf'))||typeof q[1]!=='string')return [];
+ const w=words(q[0]),a=words(q[1]),k=key(q),hit=new Set();if(!w.length||!a.length)return [];
+ for(const x of [...a,...w])for(const e of twK().get(x)||[]){if(hit.has(e)||e.id===id&&key(e.q)===k)continue;
+  const n=w.filter(x=>e.w.includes(x)).length,r=n/Math.min(w.length,e.w.length),same=(inn(a,e.a)||inn(e.a,a))&&nums(w)===nums(e.w)&&(r>=.7||n>2&&r>=.6),turn=inn(a,e.w)&&inn(e.a,w)&&w.length+e.w.length<=7;
+  if(same||turn)hit.add(e)}
+ return [...hit]}
+const put=(id,k)=>{const a=seen[id]??=[],i=a.indexOf(k);if(i>=0)a.splice(i,1);a.push(k)};
+function mark(id,q){if(GEN[id])return;put(id,key(q));for(const e of twins(id,q))if(!(seen[e.id]||[]).includes(key(e.q)))put(e.id,key(e.q));store.set('seen',seen);sync()}
+/* الجديد أول، وإذا خلص الجديد يرجع أقدم شي لعبتوه */
 function draw(id,l,n,not=[]){
  if(GEN[id])return Array.from({length:n},()=>make[id](l));
- let f=mix(fresh(id,l).filter(q=>!not.includes(key(q))));
- if(f.length<n){const all=bankOf(id)[l].map(key);seen[id]=(seen[id]||[]).filter(k=>!all.includes(k));store.set('seen',seen);const have=f.map(key);f=[...f,...mix(okQ(id,l).filter(q=>!have.includes(key(q))&&!not.includes(key(q))))]}
+ const f=mix(fresh(id,l).filter(q=>!not.includes(key(q))));
+ if(f.length<n){const a=seen[id]||[],old=okQ(id,l).filter(q=>a.includes(key(q))&&!not.includes(key(q))).sort((x,y)=>a.indexOf(key(x))-a.indexOf(key(y)));f.push(...mix(old.slice(0,Math.max(n,Math.ceil(old.length/2)))))}
  return f.slice(0,n);
 }
 const EMO=['🍎','🚗','🐪','⚽','🌙','🎁','🔑','🐟','☕','🌴','🎈','🚀','🐝','🍕','📱','👑','🎸','🧢'];
@@ -103,7 +118,7 @@ const total=()=>S.cats.length*3*sides().length;
 function cardHTML(c){const i=U.picks.indexOf(c.id),n=left(c.id),sel=i>=0?' s'+i%2:'';
  return `<div class="cw"><button class="card${sel}" data-a="pick:${c.id}" aria-pressed="${i>=0}"><img src="${cov(c)}" alt="" loading="lazy"><b>${h(c.name)}</b><small>${i>=0?'اختيار '+h(U.names[i%2]):n>50?'ما تخلص':n?'باقي '+(n==1?'لعبة':n==2?'لعبتين':ar(n)+' ألعاب'):'لعبتوها كلها'}</small></button>${c.rule?`<button class="how" data-a="rule:${c.id}" aria-label="شرح ${h(c.name)}"><span>؟</span></button>`:c.sec===MINE?`<button class="how" data-a="edit:${c.id}" aria-label="تعديل"><span>✎</span></button>`:''}<button class="fav ${favs.includes(c.id)?'on':''}" data-a="fav:${c.id}" aria-pressed="${favs.includes(c.id)}" aria-label="مفضلة ${h(c.name)}"><svg viewBox="0 0 24 24"><path d="m12 3 2.700 5.800 6.300.8-4.600 4.400 1.200 6.300L12 17.200 6.400 20.300l1.200-6.300L3 9.600l6.300-.8z"/></svg></button></div>`}
 let favs=store.get('favs',[]);
-const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'');
+const norm=s=>String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'');
 function listHTML(){const f=norm(U.find.trim()),lim=innerWidth<=620?6:innerWidth<1000?10:16;let o='';
  if(U.sec===-2&&!f)return favs.length?`<div class="grid">${allCats().filter(c=>favs.includes(c.id)).map(cardHTML).join('')}</div>`:'<p class="sub">اضغطوا النجمة على أي فئة وتلقونها هنا.</p>';
  SEC.forEach((s,i)=>{if(U.sec>=0&&U.sec!==i&&!f)return;const cs=allCats().filter(c=>c.sec===i&&(U.sec!==-3||f||!(seen[c.id]?.length)&&!GEN[c.id]&&i!==MINE)&&(!f||norm(c.name).includes(f)||norm(s).includes(f)));
@@ -133,7 +148,7 @@ function setup(){U.screen='setup';scrollTo(0,0);
 function start(){U.cup||store.set('names',U.names);store.set('pw',U.pw);store.set('prefs',prefs);
  const f=U.first==2?R(2):+U.first;
  S={id:'g'+Date.now(),names:U.names.map((n,i)=>n.trim()||['الأزرق','الأحمر'][i]),cats:[...U.picks],pw:U.pw.map(a=>[...a]),used:[[],[]],turn:f,sc:[0,0],len:prefs.len,tm:{2:prefs.s2,4:prefs.s4,6:prefs.s6},qs:{},done:{},st:[{ok:0,steal:0},{ok:0,steal:0}],cur:null,undo:null,arm:null,cup:U.cup&&cup?U.cup:null};U.cup=null;
- S.cats.forEach((id,i)=>LV.forEach(l=>draw(id,l,sides().length).forEach((q,s)=>S.qs[`${i}-${l}-${s}`]=q)));
+ const not=[];S.cats.forEach((id,i)=>LV.forEach(l=>{for(let s=0;s<sides().length;s++){const q=draw(id,l,1,not)[0]||draw(id,l,1)[0];if(!q)continue;if(!GEN[id]){not.push(key(q));for(const e of twins(id,q))not.push(key(e.q))}S.qs[`${i}-${l}-${s}`]=q}}));
  U.picks=[];board();preload();intro()}
 
 /* ===== اللوحة ===== */
@@ -194,7 +209,7 @@ function body(x){const q=x.q,k=x.cat.kind,t=(s,c='')=>`<div class="qt ${c}" data
  case'ptile':{const o=Array.from({length:24},(_,i)=>i).sort((a,b)=>hash(q[0]+a+'z')-hash(q[0]+b+'z'));return ask+imgH(q[0],`<div id="til">${o.map((_,i)=>`<i data-n="${o.indexOf(i)}"></i>`).join('')}</div>`)}
  case'video':return ask+vidH();
  case'sound':return ask+`<button class="play" data-a="snd" aria-label="شغّل الصوت">${IC.go}</button><p>اضغطوا عشان ينعاد</p>`;
- case'flag':return `<p class="sub">علم أي دولة؟</p><div class="flag">${window.FLAGS[q[0]]}</div>`;
+ case'flag':return `<p class="sub">${h(x.cat.ask||'علم أي دولة؟')}</p><div class="flag">${window.FLAGS[q[0]]}</div>`;
  case'map':return `<p class="sub">وش هالدولة؟</p>${shapeS(q[0])}`;
  case'zoom':{const n=hash(q[0]),z={2:4,4:5,6:6}[x.l];return `<p class="sub">وش هالشي؟</p><div class="lens"><div id="zoom" style="height:100%" data-k="${z}" data-x="${(n%7-3)*38}" data-y="${(n%5-2)*42}">${window.PICS[q[0]]}</div></div>`}
  case'locate':return `<p class="sub">وش الدولة الملوّنة؟</p>${locS(q[0])}`;
@@ -266,6 +281,18 @@ function wrong(rep){const x=cur(),id=x.cat.id,not=Object.values(S.qs).map(key),n
  S.qs[x.k]=n;mark(id,n);if(MED[x.cat.kind])grab(n[0]).catch(()=>{});stopTune();clock.stop();S.cur={k:x.k,side:S.turn,arm:x.arm,phase:'ready',bid:x.bid||5};if(x.cat.kind==='order'||x.cat.kind==='scramble')S.cur.sh=shuf(n,x.cat.kind);
  if(READY[x.cat.kind]){show();save()}else go();toast('هذا سؤال بداله')}
 let db=null;
+/* حفظ التقدم مع حسابكم داخل كلود، عشان ما يضيع لو التطبيق مسح ذاكرته أو فتحتوها من جهاز ثاني */
+let me=null,syT,syB=false;
+const sync=()=>{if(!me)return;clearTimeout(syT);syT=setTimeout(push,2500)};
+async function push(){if(!me)return;if(syB)return sync();syB=true;
+ try{const s={};for(const c of XC)if(!GEN[c.id]&&seen[c.id]?.length)s[c.id]=seen[c.id].map(k=>fp(c.id+'|'+k).toString(36)).join(' ');await me.set({v:1,seen:s,favs,custom:JSON.stringify(custom).slice(0,200000),at:Date.now()})}catch{}syB=false}
+async function pull(){try{const u=await window.claude.use('user'),id=await u?.id();if(!id||!db)return;const doc=db.doc('data/users/'+id+'/progress'),snap=await doc.get();
+  if(!snap.exists&&snap.metadata?.fromCache)return;let ch=false;
+  if(snap.exists){const d=snap.data();for(const c of XC){const s=d.seen?.[c.id];if(!s||GEN[c.id])continue;const m=new Map();for(const l of LV)for(const q of bankOf(c.id)[l])m.set(fp(c.id+'|'+key(q)).toString(36),key(q));
+    const had=seen[c.id]||[],add=String(s).split(' ').map(x=>m.get(x)).filter(k=>k&&!had.includes(k));if(add.length){seen[c.id]=[...add,...had];ch=true}}
+   if(Array.isArray(d.favs)){const n=d.favs.filter(f=>typeof f==='string'&&CATS.some(c=>c.id===f)&&!favs.includes(f));if(n.length&&!favs.length){favs=n;store.set('favs',favs);ch=true}}
+   if(!custom.length&&typeof d.custom==='string'){try{const a=JSON.parse(d.custom);if(Array.isArray(a)&&a.length&&a.every(c=>c&&/^u\w+$/.test(c.id)&&typeof c.name==='string'&&LV.every(l=>Array.isArray(c.q?.[l])))){custom=a;store.set('custom',custom);ch=true}}catch{}}}
+  me=doc;if(ch){store.set('seen',seen);if(U.screen==='home'&&!over.innerHTML&&document.activeElement?.id!=='find')refresh()}sync()}catch{}}
 async function sendBad(){if(!db)return;for(const b of bad.filter(b=>!b.sent&&!b.c.startsWith('u'))){try{await db.doc('reports/r'+hash(b.c+b.k)+'x'+b.k.length+'x'+hash([...b.k].reverse().join(''))).set({cat:b.c,name:b.n,level:b.l,q:b.q.slice(0,300),a:String(b.a).slice(0,200),key:b.k.slice(0,400),at:b.at});b.sent=1;store.set('bad',bad)}catch{return}}}
 const badS=()=>sheet(`<h2>أسئلة بلّغتوا عنها</h2>${bad.length?`<p>ما ترجع تطلع لكم.</p>${bad.slice().reverse().map(b=>`<div class="g"><div><b>${h(b.n)}</b><br>${h(b.q)}<br><small>${h(b.a)}</small></div></div>`).join('')}<button class="btn y" data-a="badcopy">انسخوها</button><button class="btn p" style="box-shadow:inset 0 0 0 2px" data-a="badclear">رجّعوها للعب</button>`:'<p>ما فيه شي. إذا شفتوا سؤال غلط وقت اللعب، اضغطوا «بدّلوا السؤال» تحت الجواب.</p>'}<button class="btn" data-a="close">إغلاق</button>`);
 function use(p){const o=S.turn,x=cur();S.used[o].push(p);sfx.pow();
@@ -322,7 +349,7 @@ function moveS(){const n=seenN(),code=pack(),url=SITE+'#p='+code;
  sheet(`<h2>انقل تقدمي</h2><p>${n?`لعبتوا ${ar(n)} سؤال على هالجهاز. انقلوها لأي جهاز ثاني عشان ما تتكرر عليكم هناك.`:'ما انفتح ولا سؤال على هالجهاز للحين. تقدرون تجيبون تقدمكم من جهاز ثاني.'}</p>${n?`${url.length<=900?`<div style="display:grid;place-items:center;gap:6px">${qr(url)}<small>صوّروه من الجهاز الثاني</small></div>`:'<p>لعبتوا كثير والباركود ما يكفي، أرسلوا الرابط.</p>'}<button class="btn y" data-a="mvsend">أرسلوا الرابط</button>`:''}<label for="mvin"><b>وصلك رابط من جهاز ثاني؟ الصقه هنا</b></label><input id="mvin" class="mvin" dir="ltr" autocomplete="off" placeholder="الرابط أو الكود"><button class="btn" data-a="mvin">ضيفوه لهالجهاز</button><p style="font-size:14px">التقدم ينضاف على الموجود وما يمسح شي. الفئات اللي سويتوها ما تنتقل.</p>${onSite?'<p style="font-size:14px"><b>من الآيفون:</b> أضيفوا الموقع للشاشة الرئيسية والعبوا من الأيقونة، عشان سفاري ما يمسح تقدمكم. وإذا كنتم تلعبون من الأيقونة، الصقوا الرابط هنا بدل ما تفتحونه.</p>':''}<button class="btn p" style="box-shadow:inset 0 0 0 2px" data-a="close">إغلاق</button>`)}
 function moveIn(t){inc=unpack(t);if(!inc)return toast('الرابط ناقص أو مو صحيح. انسخوه كامل مرة ثانية');
  const n=inc.add.length;sheet(`<h2>وصل تقدم من جهاز ثاني</h2><p>${n?`فيه ${ar(n)} سؤال انلعبت هناك وما انلعبت هنا. نضيفها عشان ما تطلع لكم؟`:'كل اللي فيه موجود عندكم من قبل.'}</p>${n||inc.favs.length?'<button class="btn y" data-a="mvok">ضيفوها</button>':''}<button class="btn p" style="box-shadow:inset 0 0 0 2px" data-a="close">${n?'لا، خلوها':'تمام'}</button>`)}
-function moveOk(){if(!inc)return;const n=inc.add.length;for(const [id,k] of inc.add)(seen[id]??=[]).push(k);store.set('seen',seen);favs.push(...inc.favs);store.set('favs',favs);inc=null;close();if(U.screen==='home')home();toast(`انضاف ${ar(n)} سؤال، ما راح تتكرر عليكم`)}
+function moveOk(){if(!inc)return;const n=inc.add.length;for(const [id,k] of inc.add)(seen[id]??=[]).push(k);store.set('seen',seen);favs.push(...inc.favs);store.set('favs',favs);sync();inc=null;close();if(U.screen==='home')home();toast(`انضاف ${ar(n)} سؤال، ما راح تتكرر عليكم`)}
 const fromHash=()=>{const t=location.hash;if(!t.startsWith('#p='))return;try{history.replaceState(null,'',location.href.split('#')[0])}catch{}moveIn(t)};
 /* مراجعة أسئلة اللعبة */
 const recapS=()=>{const kq=(c,q)=>MED[c.kind]?(q[3]&&typeof q[3]==='string'?q[3]:c.ask||''):c.kind==='flag'||c.kind==='map'||c.kind==='locate'||c.kind==='zoom'?c.ask||c.name:c.kind==='act'||c.kind==='taboo'||c.kind==='dare'?'':String(q[0]),ka=(c,q)=>c.kind==='act'||c.kind==='taboo'||c.kind==='dare'||c.kind==='scramble'||c.kind==='nodots'||c.kind==='reverse'?q[0]:c.kind==='close'?`${q[1]} ${q[2]}`:String(q[1]).replaceAll('؛','، ');
@@ -374,8 +401,8 @@ ${aiForm}`,{cache:false,...(web?{webSearch:true}:{})}));
 
 /* ===== الأوامر ===== */
 const ACT={
- pick(id){const i=U.picks.indexOf(id);if(i>=0)U.picks.splice(i,1);else if(U.picks.length<6)U.picks.push(id);else return toast('اخترتوا ست فئات خلاص');sfx.tap();refresh()},
- fav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set('favs',favs);sfx.tap();refresh()},
+ pick(id){const i=U.picks.indexOf(id);if(i>=0)U.picks.splice(i,1);else if(U.picks.length<6){U.picks.push(id);if(!left(id))toast(`لعبتوا كل أسئلة «${cat(id).name}»، بيرجع لكم أقدمها`)}else return toast('اخترتوا ست فئات خلاص');sfx.tap();refresh()},
+ fav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];store.set('favs',favs);sync();sfx.tap();refresh()},
  pack(i){U.picks=window.PACKS[i][2].filter(id=>cat(id).name);sfx.pow();refresh();toast(lat(window.PACKS[i][0])+' جاهزة')},
  rand(){const p=mix(allCats().filter(c=>!U.picks.includes(c.id)&&left(c.id)>0));const old=c=>GEN[c.id]||seen[c.id]?.length?1:0,sc=()=>U.picks.map(id=>cat(id).sec);p.sort((a,b)=>old(a)-old(b));while(U.picks.length<6&&p.length){const u=sc(),i=p.findIndex(c=>!u.includes(c.sec)&&SEC[c.sec]!=='للصغار');U.picks.push(p.splice(i<0?0:i,1)[0].id)}sfx.pow();refresh()},
  sec(i){U.sec=+i;U.find='';home();scrollTo(0,0);$('.chips .on')?.scrollIntoView({inline:'center',block:'nearest'})},
@@ -397,8 +424,8 @@ const ACT={
  quit,od:ordPick,odok:ordLock,odman(){delete S.cur.who;show()},hint:nextClue,move:moveS,recap:recapS,mvin(){moveIn($('#mvin').value)},mvok:moveOk,mvsend(){const url=SITE+'#p='+pack(),cp=()=>(navigator.clipboard?.writeText(url)||Promise.reject()).then(()=>toast('انتسخ الرابط، أرسلوه للجهاز الثاني'),()=>{const i=$('#mvin');if(i){i.value=url;i.select()}toast('انسخوا الرابط من المربع')});navigator.share?navigator.share({title:'تقدمي في ديربي المجلس',url}).catch(e=>e?.name==='AbortError'?0:cp()):cp()},lt(i){const a=(S.cur.lt??={})[S.cur.side]??={};a[i]=a[i]?0:1;sfx.tap();show();save()},finish(){close();finish()},
  again(){S=null;home();scrollTo(0,0)},copy(){const t=`ديربي المجلس\n${S.names[0]} ${ar(S.sc[0])} - ${ar(S.sc[1])} ${S.names[1]}\nالفئات: ${S.cats.map(i=>cat(i).name).join('، ')}`;(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('انتسخت النتيجة'),()=>toast('ما قدرنا ننسخ من هالمتصفح'))},
  share(){const u=location.href.split(/[?#]/)[0];navigator.share?navigator.share({title:'ديربي المجلس',url:u}).catch(()=>{}):(navigator.clipboard?.writeText(u)||Promise.reject()).then(()=>toast('انتسخ الرابط'),()=>toast('انسخوا الرابط من المتصفح'))},cup:cupView,cupnew:cupNew,cupwin:cupWin,cupdel(){cup=null;cupSave();home();cupView()},cupgo(i,j){const m=cup.r[i][j];U.names=[m.a,m.b];U.cup=[+i,+j];U.sec=-1;U.picks=[];home();scrollTo(0,0);toast('اختاروا فئات المواجهة')},
- edit:editor,ai,unhide(){if(!sure){sure=true;$('#unh').textContent='بتنحرق عليكم. متأكدين؟ اضغطوا مرة ثانية';return}ed.hide=false;edShow()},esave(){const n=ed.name.trim();const q={};for(const l of LV)q[l]=ed.q[l].map(a=>a.map(s=>s.trim())).filter(a=>a[0]&&a[1]);if(!n)return $('#eerr').textContent='ناقص اسم الفئة.';if(LV.some(l=>q[l].length<2))return $('#eerr').textContent='لازم سؤالين كاملين على الأقل لكل مستوى.';custom=[...custom.filter(c=>c.id!==ed.id),{id:ed.id,name:n,q}];store.set('custom',custom);if(!ed.old)delete seen[ed.id];close();U.sec=MINE;U.find='';home();toast('انحفظت الفئة')},
- edel(){custom=custom.filter(c=>c.id!==ed.id);U.picks=U.picks.filter(p=>p!==ed.id);store.set('custom',custom);close();home()}};
+ edit:editor,ai,unhide(){if(!sure){sure=true;$('#unh').textContent='بتنحرق عليكم. متأكدين؟ اضغطوا مرة ثانية';return}ed.hide=false;edShow()},esave(){const n=ed.name.trim();const q={};for(const l of LV)q[l]=ed.q[l].map(a=>a.map(s=>s.trim())).filter(a=>a[0]&&a[1]);if(!n)return $('#eerr').textContent='ناقص اسم الفئة.';if(LV.some(l=>q[l].length<2))return $('#eerr').textContent='لازم سؤالين كاملين على الأقل لكل مستوى.';custom=[...custom.filter(c=>c.id!==ed.id),{id:ed.id,name:n,q}];store.set('custom',custom);sync();if(!ed.old)delete seen[ed.id];close();U.sec=MINE;U.find='';home();toast('انحفظت الفئة')},
+ edel(){custom=custom.filter(c=>c.id!==ed.id);U.picks=U.picks.filter(p=>p!==ed.id);store.set('custom',custom);sync();close();home()}};
 /* ===== لعبة حروف: خلية 5 في 5، كل حرف سؤال جوابه يبدأ فيه ===== */
 const HXN=5,HXCATS='gen,first,hist,invent,space,sci,body,med,animal,sea,plant,capital,cap2,land,nature,islands,worldfood,weather,gems,leaders,ksa,cities,where,islam,quran,prophets,sahaba,sira,islhist,tales,myth,sport,ksafood,food,arabs,travel,flagcol,customs,scholars,novels,jobs,camels,desert,coffee,letters,letislam,letfoot,sateam,wc,nick,weird,origin,tabarak'.split(',');
 let HX=store.get('hx',null),hxPool=null;const hxP={r:1,lv:0,t:30,...store.get('hxp',{})};
@@ -456,7 +483,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({U,live:U.screen==='board'||U.
 hot?.ready?hot.ready(boot):boot(hot?.data);
 document.fonts?.ready.then(()=>{if(U.screen==='q'||U.screen==='hq')fitAll()});
 window.claude?.use?.('sample').then(s=>{sample=s},()=>{});
-window.claude?.use?.('db')?.then(d=>{db=d;sendBad()},()=>{});
+window.claude?.use?.('db')?.then(d=>{db=d;sendBad();pull()},()=>{});
 fromHash();addEventListener('hashchange',fromHash);try{navigator.storage?.persist?.()}catch{}
-window.__t={get S(){return S},get HX(){return HX},hxAll,hxPath,U,clock,cur,pack,unpack,get seen(){return seen}};
+window.__t={twins,mark,draw,get S(){return S},get HX(){return HX},hxAll,hxPath,U,clock,cur,pack,unpack,get seen(){return seen}};
 }
