@@ -36,7 +36,7 @@ const cat=id=>allCats().find(c=>c.id===id)||C(id,'فئة محذوفة',74,MINE);
 const bankOf=id=>window.BANK[id]||custom.find(c=>c.id===id)?.q||{2:[],4:[],6:[]};
 const MED={photo:1,pzoom:1,pblur:1,ptile:1,sound:1,video:1};
 const GEN={math:1,memory:1,odd:1,stroop:1},LV=[2,4,6];
-const cov=c=>`covers/${c.cover}.jpg`;
+const cov=c=>window.COV?.[c.cover]||`covers/${c.cover}.jpg`;
 
 /* ===== سحب الأسئلة بدون تكرار ===== */
 let seen=store.get('seen',{}),bad=store.get('bad',[]);
