@@ -7,7 +7,12 @@
 <meta property="og:title" content="ديربي المجلس">
 <meta property="og:description" content="لعبة أسئلة عربية لفريقين، 342 فئة بصور ومقاطع وأصوات.">
 <meta property="og:type" content="website">
-<link rel="icon" href="covers/74.jpg">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c1510">
+<meta name="apple-mobile-web-app-title" content="ديربي المجلس">
+<meta property="og:image" content="https://nice-1i.github.io/majlis-derby/icon-512.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Lalezar;font-weight:400;font-display:swap;src:url(fonts/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
@@ -185,6 +190,7 @@ textarea,.sheet input{width:100%;border:2px solid var(--ink);border-radius:10px;
 .sheet .btn{justify-self:stretch}
 #list{min-height:58dvh}
 .sheet .hush{background:var(--ink);color:var(--paper);border-radius:14px;padding:16px 18px;display:grid;gap:4px}.sheet .hush b{font:400 24px/1.3 Lalezar}
+.mvin{min-height:48px;border-radius:12px;border:2px solid var(--ink);padding:6px 12px;background:#fff;width:100%}.sheet h3{margin-top:6px;font-size:22px}.rc{align-items:start}.rc small{font-weight:700;border-radius:99px;padding:2px 10px;background:rgba(28,21,16,.1);white-space:nowrap}.rc.w0 small{background:#1549b5;color:#fff}.rc.w1 small{background:#c9231f;color:#fff}
 .g{display:flex;align-items:center;gap:10px;border-top:2px solid rgba(28,21,16,.15);padding-top:10px}.g div{flex:1}
 .end{min-height:100dvh;color:#fff;background:var(--blue);display:flex;flex-direction:column}.end.t1{background:var(--red)}.end.tie{background:var(--teal)}
 .end .in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 16px;text-align:center}
@@ -225,17 +231,28 @@ textarea,.sheet input{width:100%;border:2px solid var(--ink);border-radius:10px;
 #til{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)}#til i{background:var(--sun);box-shadow:inset 0 0 0 1px var(--ink);transition:opacity .35s,transform .35s}#til i.off{opacity:0;transform:scale(.4)}
 .cr{margin:0;font-size:12px;opacity:.75;direction:ltr;unicode-bidi:plaintext;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crl{font-size:13px;margin:8px 0;overflow-wrap:anywhere}.lnk{background:none;border:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
 @media(prefers-reduced-motion:reduce){#til i{transition:none}}
+/* جوال بالعرض: الأزرار على جنب والسؤال ياخذ الشاشة */
+@media(max-height:480px) and (orientation:landscape){
+.q{grid-template-columns:minmax(0,1fr) 196px;grid-template-rows:auto auto minmax(0,1fr)}.qh,.tl{grid-column:1/-1}.tl{height:6px}
+.qh{padding:5px max(14px,env(safe-area-inset-right)) 5px max(14px,env(safe-area-inset-left))}.qh img{width:38px;height:38px;border-radius:9px}.qh div b{font-size:19px;display:inline;margin-inline-end:8px}.qh div{font-size:14px}.qh .clock{font-size:40px;flex:none}.q .chip.ic{width:38px;min-height:38px}
+.qb{padding:8px 14px 8px;padding-inline-start:max(14px,env(safe-area-inset-right));gap:8px}.qb>*{flex-shrink:0}.qb>.ph{flex-shrink:1}
+.qf{align-content:center;overflow:auto;padding:8px 6px 8px max(12px,env(safe-area-inset-left))}.qf .row{flex-direction:column;flex-wrap:nowrap}.qf .row>.btn{flex:none;width:100%;max-width:none;min-height:50px;font-size:19px;padding:4px 8px}.qf .pows{gap:6px}.qf .pows .chip{min-height:38px;font-size:14px;padding:2px 12px}
+.ph>img,.ph>video,.ph>canvas{max-width:calc(100vw - 250px);max-height:calc(100dvh - 130px)}.ph>video{width:min(calc(100vw - 250px),calc((100dvh - 130px)*16/9))}
+.ans .ph>img,.ans .ph>video{max-height:46dvh}.ans .ph>video{width:min(calc(100vw - 250px),calc(46dvh*16/9))}.cr{max-width:calc(100vw - 250px)}
+.pitch{height:calc(100dvh - 116px);aspect-ratio:1.55;padding:2px 0}.ans .pitch{height:calc(100dvh - 124px)}.pitch span{font-size:11.5px;line-height:1.1}.pitch span.x{font-size:13px}.pitch span::before{width:15px;margin-bottom:1px}
+.emo{font-size:64px}.play{width:110px}.flag{width:calc((100dvh - 140px)*1.33)}.shape{height:calc(100dvh - 130px)}.lens{width:calc(100dvh - 130px)}.ord span{font-size:18px;padding:5px 12px}.sub{font-size:15px}
+}
 </style>
 </head>
 <body>
 <div id="app"><div class="sadu"></div><div class="wrap"><div class="top"><h2 class="logo">ديربي المجلس</h2></div><p>نجهّز المجلس...</p></div></div>
 <div id="over"></div>
 <script src="qrcode.js"></script>
-<script src="bank.js?v=342"></script>
+<script src="bank.js?v=343"></script>
 <script src="media.js"></script>
 <script src="week.js"></script>
 <script src="shapes.js"></script>
-<script src="cats.js?v=342"></script>
-<script src="app.js?v=342"></script>
+<script src="cats.js?v=343"></script>
+<script src="app.js?v=343"></script>
 </body>
 </html>
