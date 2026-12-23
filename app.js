@@ -252,7 +252,7 @@ function body(x){const q=x.q,k=x.cat.kind,t=(s,c='')=>`<div class="qt ${c}" data
  case'act':return t(AT(x)[0])+peek(x);
  case'taboo':return t('أوصفها بدون الكلمات الممنوعة')+peek(x);
  case'list':{const L=LS(x),a=x.lt?.[x.side]||{},n=L.filter((_,i)=>a[i]).length;return t(h(q[0]))+`<div class="lst ${L.length>6?'two':''}">${L.map((_,i)=>`<button data-a="lt:${i}" class="${a[i]?'on':''}" aria-pressed="${!!a[i]}"><bdi>${ar(i+1)}</bdi>${a[i]?'قالوها':''}</button>`).join('')}</div><p class="sub">${n===L.length?'كملت، شوفوا الجواب':`لازم تجيبونها كلها، ${ar(L.length)} أجوبة، عشان تاخذون ${ar(x.pts)}. اضغطوا خانة مع كل جواب`}</p>`}
- case'tf':return (x.cat.id==='tf'?'<p class="sub">صح ولا غلط؟</p>':'')+t(h(q[0]));
+ case'tf':return (x.cat.id.startsWith('tf')?'<p class="sub">صح ولا غلط؟</p>':'')+t(h(q[0]));
  case'auction':return `<p class="sub">${h(S.names[x.side])} قالوا بيعدّون ${ar(x.bid)}</p>${t(h(q[0]))}`;
  default:return t(h(q[0]))}}
 const ACTT={draw:['ارسمها بدون كلام ولا حروف','اللي بيرسم'],hum:['دندن اللحن بدون كلام','اللي بيدندن'],mimic:['قلّدها، ومسموح الكلام بس بدون ما تقول وش هي','اللي بيقلّد'],three:['أوصفها بثلاث كلمات بس','اللي بيوصف']},AT=x=>ACTT[x.cat.id]||['مثّلها بدون ولا كلمة','اللي بيمثّل'];
