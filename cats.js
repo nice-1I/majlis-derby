@@ -40,6 +40,7 @@ window.CATDATA=[
 ['ainstr','صوت أي آلة؟','ainstr','sound','نفس اللحن بآلات مختلفة. وش الآلة؟','وش الآلة اللي تعزف؟']]],
 ['بطولات وكورة',[
 ['saudi','الكرة السعودية',0],['wc','كأس العالم',6],['ucl','دوري الأبطال',1],['epl','البريميرليغ',2],['euro','اليورو','euro'],['wc26','مونديال 2026','wc26'],['sateam','المنتخب السعودي',5],['laliga','الدوري الإسباني','laliga'],['seriea','الدوري الإيطالي','seriea'],['copa','كوبا وأمم إفريقيا','copa'],
+['flagxi','تشكيلة بالأعلام','flagxi','flagxi','تشكيلة مباراة حقيقية، ومكان كل لاعب علم بلده. وش الفريق؟ أغلب بيانات التشكيلات من StatsBomb.'],
 ['lineup','التشكيلة الناقصة',3,'lineup','تشوفون تشكيلة مباراة مشهورة وفيها لاعب ناقص. مين هو؟'],
 ['career','مسيرة لاعب',7,'career','تطلع لكم أندية لعب لها بالترتيب. مين اللاعب؟'],
 ['club','خمّن النادي',30],['num','رقم اللاعب',31],['nick','ألقاب اللاعبين','nick'],['coach','المدربين','coach'],['stadium','ملاعب',28],
@@ -293,7 +294,7 @@ window.PACKS=[
 ['آذان موسيقية','aclassic',['aclassic','ainstr','aanthem','tune','aanimal','athing']],
 ['جغرافي محترف','area',['fcap','nbr','area','map','locate','idd']],
 ['كشكول جديد','duo',['duo','slogan','drinks','symbols','towers','colors']],
-['خبير كورة','finals',['finals','transfers','nation','rules','meplayer','league']],
+['خبير كورة','finals',['flagxi','finals','transfers','nation','rules','meplayer']],
 ['وين ومين أنا؟','thingme',['thingme','placeme','toonme','ksame','meplayer','clues']],
 ['صح ولا غلط','tf',['tf','tffoot','tfislam','tfksa','tfbody','which']],
 ['ممنوع وتمثيل','tabooksa',['tabooksa','taboofood','taboofilm','actsport','actfeel','actjobs']],

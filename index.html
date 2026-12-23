@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>ديربي المجلس</title>
-<meta name="description" content="ديربي المجلس: لعبة أسئلة عربية لفريقين، 403 فئة بصور ومقاطع وأصوات.">
+<meta name="description" content="ديربي المجلس: لعبة أسئلة عربية لفريقين، 404 فئة بصور ومقاطع وأصوات.">
 <meta property="og:title" content="ديربي المجلس">
-<meta property="og:description" content="لعبة أسئلة عربية لفريقين، 403 فئة بصور ومقاطع وأصوات.">
+<meta property="og:description" content="لعبة أسئلة عربية لفريقين، 404 فئة بصور ومقاطع وأصوات.">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -117,7 +117,7 @@ textarea,.sheet input{width:100%;border:2px solid var(--ink);border-radius:10px;
 .col{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:5px;min-height:0}
 .cell{background:var(--paper);border-radius:10px;font:400 clamp(20px,3.1vw,46px)/1 Lalezar,sans-serif;color:var(--ink);transition:background .15s}
 .cell:disabled{opacity:1}.cell:not(:disabled):hover{background:#fff}
-.cell.w0{background:var(--blue)}.cell.w1{background:var(--red)}.cell.wn{background:#4a4038}
+.cell.w0{background:var(--blue)}.cell.w1{background:var(--red)}.cell.wn{background:#4a4048}
 .cell.w0,.cell.w1,.cell.wn{color:transparent}
 .face{position:relative;border-radius:12px;overflow:hidden;min-height:0;display:flex;flex-direction:column;background:var(--paper)}
 .face img{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
@@ -168,6 +168,7 @@ textarea,.sheet input{width:100%;border:2px solid var(--ink);border-radius:10px;
 .pitch div{display:flex;justify-content:space-around;position:relative}
 .pitch span{flex:1;font-weight:700;font-size:clamp(13px,1.7vw,17px);line-height:1.2;color:#fff}
 .pitch span::before{content:"";display:block;width:clamp(20px,4.4vh,34px);aspect-ratio:1;border-radius:50%;background:var(--paper);margin:0 auto 2px}
+.pitch.fx{padding:10px 0}.pitch.fx span::before{display:none}.pitch.fx i{display:block;width:clamp(30px,7vh,58px);margin:0 auto;border-radius:4px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.35)}.pitch.fx i svg{display:block;width:100%}.pitch.fx.nm i{width:clamp(20px,4.4vh,36px);margin-bottom:2px}.pitch.fx.nm span{font-size:clamp(11px,1.6vw,16px);min-width:0;line-height:1.15}@media(min-width:700px){.pitch.fx{aspect-ratio:1.3}}@media(max-width:480px){.pitch.fx.nm{height:50vh}}
 .pitch span.x{font-size:clamp(15px,2vw,20px);color:var(--sun)}.pitch span.x::before{background:var(--sun);box-shadow:0 0 0 5px rgba(243,178,41,.4)}
 .ord{max-width:100%;display:grid;gap:8px;width:min(620px,92vw)}.ord span{background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 18px;font:400 clamp(22px,3.4vw,38px)/1.2 Lalezar,sans-serif;display:flex;gap:14px}
 .mem{display:grid;gap:8px;direction:rtl}.mem span{width:min(clamp(56px,11vh,104px),19vw);aspect-ratio:1;border-radius:12px;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:clamp(30px,6vh,58px)}
@@ -249,7 +250,7 @@ textarea,.sheet input{width:100%;border:2px solid var(--ink);border-radius:10px;
 .qf{align-content:center;overflow:auto;padding:8px 6px 8px max(12px,env(safe-area-inset-left))}.qf .row{flex-direction:column;flex-wrap:nowrap}.qf .row>.btn{flex:none;width:100%;max-width:none;min-height:50px;font-size:19px;padding:4px 8px}.qf .pows{gap:6px}.qf .pows .chip{min-height:38px;font-size:14px;padding:2px 12px}
 .ph>img,.ph>video,.ph>canvas{max-width:calc(100vw - 250px);max-height:calc(var(--vh,100dvh) - 130px)}.ph>video{width:min(calc(100vw - 250px),calc((var(--vh,100dvh) - 130px)*16/9))}
 .ans .ph>img,.ans .ph>video{max-height:46dvh}.ans .ph>video{width:min(calc(100vw - 250px),calc(46dvh*16/9))}.cr{max-width:calc(100vw - 250px)}
-.pitch{height:calc(var(--vh,100dvh) - 116px);aspect-ratio:1.55;padding:2px 0}.ans .pitch{height:calc(var(--vh,100dvh) - 124px)}.pitch span{font-size:11.5px;line-height:1.1}.pitch span.x{font-size:13px}.pitch span::before{width:15px;margin-bottom:1px}
+.pitch{height:calc(var(--vh,100dvh) - 116px);aspect-ratio:1.55;padding:2px 0}.ans .pitch{height:calc(var(--vh,100dvh) - 124px)}.pitch span{font-size:11.5px;line-height:1.1}.pitch span.x{font-size:13px}.pitch span::before{width:15px;margin-bottom:1px}.pitch.fx{padding:4px 0}.pitch.fx i{width:clamp(28px,9.4vh,40px)}.pitch.fx.nm i{width:21px;margin-bottom:0}.pitch.fx{aspect-ratio:1.55}.ans .pitch.fx{height:calc(var(--vh,100dvh) - 131px)}.pitch.fx.nm span{font-size:11.5px;line-height:1.05}
 .ord.pick button{font-size:18px;padding:5px 10px}.hxl{width:38px;height:42px;font-size:24px}
 .hbd{grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:auto minmax(0,1fr) auto;gap:6px 12px}.hbd .sadu{grid-column:1/-1}.hbx{grid-row:2/4}.hbd .score{grid-template-columns:1fr;align-content:center;grid-column:2}.hbd .bar{grid-column:2;flex-wrap:wrap;justify-content:center;text-align:center}.hbd .bar b{width:100%}.hbd .bar .sp{display:none}
 .emo{font-size:64px}.play{width:110px}.flag{width:calc((var(--vh,100dvh) - 140px)*1.33)}.shape{height:calc(var(--vh,100dvh) - 130px)}.lens{width:calc(var(--vh,100dvh) - 130px)}.ord span{font-size:18px;padding:5px 12px}.sub{font-size:15px}
@@ -260,12 +261,12 @@ textarea,.sheet input{width:100%;border:2px solid var(--ink);border-radius:10px;
 <div id="app"><div class="sadu"></div><div class="wrap"><div class="top"><h2 class="logo">ديربي المجلس</h2></div><p>نجهّز المجلس...</p></div></div>
 <div id="over"></div>
 <script src="qrcode.js"></script>
-<script src="bank.js?v=351"></script>
+<script src="bank.js?v=352"></script>
 <script src="media.js"></script>
 <script src="week.js"></script>
-<script src="shapes.js?v=351"></script>
-<script src="huruf.js?v=351"></script>
-<script src="covers.js?v=351"></script><script src="cats.js?v=351"></script>
-<script src="app.js?v=351"></script>
+<script src="shapes.js?v=352"></script>
+<script src="huruf.js?v=352"></script>
+<script src="covers.js?v=352"></script><script src="cats.js?v=352"></script>
+<script src="app.js?v=352"></script>
 </body>
 </html>
