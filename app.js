@@ -164,7 +164,7 @@ const quit=()=>{const n=Object.keys(S.done).length,[a,b]=S.sc;sheet(`<h2>تنه�
 const tools=()=>`<button class="chip ic" data-a="mute" aria-label="الصوت">${muted?IC.mute:IC.snd}</button><button class="chip ic" data-a="full" aria-label="ملء الشاشة">${IC.full}</button><button class="chip ic" data-a="home" aria-label="الرئيسية">${IC.home}</button>`;
 
 /* ===== عجلة الحظ: آخر رقم هو الفرصة من 100، وحجم الخانة على قدها ===== */
-const WH=[['+200','لكم','g',200,0,16],['−400','عليكم','r',-400,0,6],['وسيلة','ترجع','g','p',0,14],['−200','عليكم','r',-200,0,16],['+600','لكم','y',600,0,2],['−10','ثواني','r','t',-10,13],['+400','لكم','g',400,0,8],['+200','للخصم','r',0,200,10],['+15','ثانية','g','t',15,13],['−600','عليكم','k',-600,0,2]];
+const WH=[['+200','لكم','g',200,0,14],['−400','عليكم','r',-400,0,5],['وسيلة','ترجع','g','p',0,12],['−200','عليكم','r',-200,0,14],['+600','لكم','y',600,0,2],['−10','ثواني','r','t',-10,11],['+400','لكم','g',400,0,7],['+200','للخصم','r',0,200,8],['+15','ثانية','g','t',15,11],['−600','عليكم','k',-600,0,2],['هاردلك','ولا شي','n','n',0,14]];
 const WHD=(()=>{let a=-WH[0][5]*1.8;return WH.map(w=>{const d=w[5]*3.6,o={a,m:a+d/2,d};a+=d;return o})})();
 const wheelSvg=()=>`<svg class="whl" viewBox="-106 -114 212 220" aria-hidden="true"><circle r="104" fill="var(--ink)"/><g id="whg">${WH.map(([a,b,c],i)=>{const {a:s0,m,d}=WHD[i],p=t=>{t=(t-90)*Math.PI/180;return (99*Math.cos(t)).toFixed(1)+' '+(99*Math.sin(t)).toFixed(1)},ltr=/\d/.test(a)?'ltr':'rtl';
  return `<path class="${c}" d="M0 0L${p(s0)}A99 99 0 0 1 ${p(s0+d)}Z"/><g class="${c}" transform="rotate(${m.toFixed(2)})">${d>40?`<text y="-69" class="a" direction="${ltr}">${a}</text><text y="-54" direction="rtl">${b}</text>`:`<g transform="rotate(90)"><text x="${d<15?-72:-76}" y="${d<15?4:6.500}" class="a ${d<15?'s':'m'}" direction="${ltr}">${a}</text>${d<15?'':`<text x="-40" y="3.500" class="s2" direction="rtl">${b}</text>`}</g>`}</g>`}).join('')}</g><circle r="15" fill="var(--ink)"/><circle r="6" fill="var(--sun)"/><path d="M-12-113h24L0-90z" fill="var(--sun)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/></svg>`;
@@ -175,12 +175,13 @@ function spin(){const t=S.turn,g=S;if(whBusy||!hasWh(t))return;let i=0,rn=Math.r
  S.used[t].push('wheel');
  if(a==='t'){(S.xt??=[0,0])[t]=b;msg=b>0?'سؤالكم الجاي معه 15 ثانية زيادة':'سؤالكم الجاي ينقص وقته 10 ثواني'}
  else if(a==='p'){const l=S.used[t].filter(p=>p!=='wheel');if(l.length){const p=pick(l);S.used[t]=S.used[t].filter(x=>x!==p);msg=`رجعت لكم وسيلة «${POW[p].n}»`}else{d[t]=200;msg='ما استخدمتوا ولا وسيلة، فخذوا 200 بدالها'}}
+ else if(a==='n')msg='ما كسبتوا ولا خسرتوا شي';
  else{d[t]=a;d[1-t]=b;msg=b?`${b} نقطة راحت لفريق ${h(S.names[1-t])}`:a>0?`كسبتوا ${a} نقطة`:`راحت عليكم ${-a} نقطة`}
  d.forEach((v,k)=>{S.sc[k]+=v;if(S.undo)S.undo.sc[k]+=v});save();
  const end=2160-WHD[i].m+(Math.random()-.5)*WHD[i].d*.7,ms=window.__fast||matchMedia('(prefers-reduced-motion:reduce)').matches?0:4200,G=$('#whg'),bx=$('#whb'),s0=performance.now();let last=0;whBusy=true;
  bx.innerHTML='<h2>تلف...</h2>';
  const f=n=>{if(!G.isConnected)return;const p=ms?Math.min(1,(n-s0)/ms):1,v=end*(1-(1-p)**4),u=(360-v%360+360-WHD[0].a)%360,k=WHD.findIndex(w=>u<w.a-WHD[0].a+w.d);G.setAttribute('transform',`rotate(${v.toFixed(2)})`);if(k!==last){last=k;p<1&&beep(700,0,.03,.07,'square')}if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);
- setTimeout(()=>{whBusy=false;if(S!==g)return;if(U.screen==='board'){board();countUp(was)}good?sfx.ok():sfx.no();if(bx.isConnected){G.setAttribute('transform',`rotate(${end})`);bx.innerHTML=`<h2>${good?(a===600?'يا سلام!':'حظكم حلو'):'حظ أوفر'}</h2><p class="whr ${good?'up':'dn'}">${msg}</p><button class="btn y big" data-a="whok">اختاروا سؤالكم</button>`;bx.querySelector('button').focus({preventScroll:true})}else toast(msg)},ms+150)}
+ setTimeout(()=>{whBusy=false;if(S!==g)return;if(U.screen==='board'){board();countUp(was)}good?sfx.ok():sfx.no();if(bx.isConnected){G.setAttribute('transform',`rotate(${end})`);bx.innerHTML=`<h2>${good?(a===600?'يا سلام!':'حظكم حلو'):a==='n'?'هاردلك':'حظ أوفر'}</h2><p class="whr ${good?'up':a==='n'?'':'dn'}">${msg}</p><button class="btn y big" data-a="whok">اختاروا سؤالكم</button>`;bx.querySelector('button').focus({preventScroll:true})}else toast(msg)},ms+150)}
 
 /* ===== المؤقت ===== */
 const clock={left:0,max:1,id:0,end:0,on:false,
