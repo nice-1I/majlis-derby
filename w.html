@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ديربي المجلس</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3b229">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Lalezar;font-display:swap;src:url(fonts/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200F}
+@font-face{font-family:Lalezar;font-display:swap;src:url(fonts/lalezar-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:"Readex Pro";font-weight:600;font-display:swap;src:url(fonts/readex-pro-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200F}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 20px;text-align:center;background:#f3b229;color:#1c1510;font:600 18px/1.5 "Readex Pro",Tahoma,sans-serif}
+.k{margin:0}
+h1{margin:0;width:100%;max-width:560px;padding:34px 18px;border-radius:14px;background:#1c1510;color:#fff7e4;font:400 clamp(38px,13vw,72px)/1.2 Lalezar,Tahoma,sans-serif;overflow-wrap:anywhere;text-wrap:balance}
+h1.l{font-size:clamp(30px,9vw,54px)}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:560px}
+li{padding:8px 18px;border-radius:14px;background:#c9231f;color:#fff;font-size:22px}
+a{padding:14px 26px;border-radius:14px;background:#1549b5;color:#fff;text-decoration:none;font-size:20px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<p class="k" id="k"></p>
+<h1 id="w"></h1>
+<p class="k" id="bt" hidden>ممنوع تقول:</p>
+<ul id="b" hidden></ul>
+<a id="g" hidden>شوف الصور</a>
+<script>
+// العنوان بعد # فيه الكلمة مرمّزة، وما ينرسل لأي مكان
+const K=['مثّلها بدون ولا كلمة','ارسمها بدون كلام ولا حروف','دندن اللحن بدون كلام','أوصفها بثلاث كلمات بس','خلهم يقولون'],$=i=>document.getElementById(i);
+function show(){let t='';try{const s=atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/'));for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);if(c===27){t+=String.fromCharCode(s.charCodeAt(i+1)<<8|s.charCodeAt(i+2));i+=2}else t+=String.fromCharCode(c<128?c:c+0x580)}}catch{}
+ const [k,w,b]=[+t[0],...t.slice(1).split('\n')];if(!w){$('k').textContent='';$('w').textContent='صوّروا الباركود من شاشة اللعبة';return}
+ $('k').textContent=K[k]||'';$('w').textContent=w;$('w').className=w.length>16?'l':'';
+ $('bt').hidden=$('b').hidden=!b;$('b').replaceChildren(...(b||'').split('، ').filter(Boolean).map(x=>{const e=document.createElement('li');e.textContent=x;return e}));
+ const s=/^أغنية: /.test(w);$('g').hidden=!s;if(s)$('g').href='https://www.google.com/search?udm=2&safe=active&q='+encodeURIComponent(w.replace(':',''))}
+show();addEventListener('hashchange',show);
+</script>
+</body>
+</html>
