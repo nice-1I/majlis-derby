@@ -71,7 +71,6 @@ window.CATDATA=[
 ['career','مسيرة لاعب',7,'career','تطلع لكم أندية لعب لها بالترتيب. مين اللاعب؟'],
 ['club','خمّن النادي',30],['num','رقم اللاعب',31],['nick','ألقاب اللاعبين','nick'],['coach','المدربين','coach'],['stadium','ملاعب',28],
 ['gulfcup','كأس الخليج','gulfcup','text','من ١٩٧٠ لخليجي ٢٧، أبطال وهدافين.'],
-['clasico','الكلاسيكو','clasico','text','ريال مدريد وبرشلونة، نتايج ولقطات ما تنتسى.'],
 ['scorer','مين سجّل الهدف؟','scorer','text','أهداف مشهورة، ومين صاحبها.'],
 ['mscor','المباراة من هدافينها','mscor','text','نعطيكم اللي سجّلوا، وتقولون مين لعب ضد مين.'],
 ['mres','كم انتهت؟','mres','text','مباريات مشهورة، وتقولون النتيجة بالضبط.'],
@@ -98,7 +97,19 @@ window.CATDATA=[
 ['closefoot','أقرب رقم كروي','closefoot','close','كل فريق يقول رقم، والأقرب للجواب الصحيح ياخذ النقاط.'],
 ['ballon','الكرة الذهبية','ballon','text','مين أخذها، وبأي سنة.'],
 ['keepers','حراس المرمى','keepers','text','أساطير بين الخشبات الثلاث.'],
-['brstars','نجوم البرازيل','brstars','text','سحرة السامبا من بيليه لليوم.'],
+['brstars','نجوم البرازيل','brstars','text','سحرة السامبا من بيليه لليوم.']]],
+['كلاسيكو وديربي',[
+['clasico','الريال × برشلونة','clasico','text','الكلاسيكو. نتايج ولقطات ما تنتسى.'],
+['driyadh','الهلال × النصر','driyadh','text','ديربي الرياض.'],
+['djeddah','الاتحاد × الأهلي','djeddah','text','ديربي جدة.'],
+['dksa','الهلال × الاتحاد','dksa','text','كلاسيكو السعودية.'],
+['dmanc','السيتي × اليونايتد','dmanc','text','ديربي مانشستر.'],
+['drednw','ليفربول × اليونايتد','drednw','text','أكبر عداوة بإنجلترا.'],
+['dlondon','أرسنال × توتنهام','dlondon','text','ديربي شمال لندن.'],
+['dmadrid','الريال × أتلتيكو','dmadrid','text','ديربي مدريد.'],
+['dmilan','ميلان × إنتر','dmilan','text','ديربي الغضب بسان سيرو.'],
+['dklass','بايرن × دورتموند','dklass','text','دير كلاسيكر.'],
+['dcairo','الأهلي المصري × الزمالك','dcairo','text','القمة المصرية.'],
 ['derbies','ديربيات العالم','derbies','text','نعطيكم الديربي، وتقولون الفريقين.']]],
 ['أندية ونجوم',[
 ['hilal','الهلال','hilal'],['nassr','النصر','nassr'],['ittihad','الاتحاد','ittihad'],['ahli','الأهلي','ahli'],['madrid','ريال مدريد','madrid'],['barca','برشلونة','barca'],['messi','ميسي','messi'],['cr7','كريستيانو','cr7'],
@@ -383,8 +394,9 @@ window.CATDATA=[
 ['taboofilm','ممنوع أفلام','taboofilm','taboo','واحد يوصف الكلمة لفريقه، وفيه كلمات ممنوع يقولها.']]]
 ];
 // تشكيلات جاهزة: [الاسم، الغلاف، ست فئات]
-window.NEWC='youtube clans sponge avatar fma simpsons assassin clash rally derbies firstaid idioms laqab qstory holland swiss seasia pirates jurassic kidsmath'.split(' ');
+window.NEWC='driyadh clasico djeddah dksa dmanc drednw dlondon dmadrid dmilan dklass dcairo youtube clans sponge avatar fma simpsons assassin clash rally derbies firstaid idioms laqab qstory holland swiss seasia pirates jurassic kidsmath'.split(' ');
 window.PACKS=[
+['ليلة ديربي','driyadh',['driyadh','clasico','dmanc','djeddah','dmilan','dksa']],
 ['عيال النت','youtube',['youtube','clans','internet','apps','esports','clash']],
 ['كرتون وأنمي جديد','sponge',['sponge','avatar','fma','simpsons','conan','stoon']],
 ['معلومات عامة','gen',['gen','gen2','why','whatname','first','records']],
