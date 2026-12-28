@@ -8,6 +8,7 @@ window.CATDATA=[
 ['listislam','لستة إسلامية','listislam','list','لستة أجوبة إسلامية، ولازم تجيبونها كلها عشان تاخذون النقاط.'],
 ['listksa','لستة سعودية','listksa','list','لستة عن المملكة، ولازم تجيبونها كلها عشان تاخذون النقاط.'],
 ['listshow','لستة أفلام ومسلسلات','listshow','list','لستة شخصيات وممثلين، ولازم تجيبونها كلها عشان تاخذون النقاط.'],
+['listtop','توب 10','listtop','top','قائمة مخفية، وكل فريق يكتب جواب واحد. الأول بـ100 ويزيد كل مركز 100 لين العاشر بـ1000. بس انتبهوا: الـ11 ناقص 200، والـ12 ناقص 300، والـ13 ناقص 400.'],
 ['listgeo','لستة دول','listgeo','list','لستة دول وجيران وبحار، ولازم تجيبونها كلها عشان تاخذون النقاط.']]],
 ['ألعاب الشاشة',[
 ['tug','شد الحبل','tug','tug','كل فريق له نص الشاشة، واللي يضغط أسرع يسحب الحبل لصوبه. كل جولة لها طريقة ضغط: بصباع، باليد اليسار، وعيونكم مغمضة.'],
@@ -394,7 +395,7 @@ window.CATDATA=[
 ['taboofilm','ممنوع أفلام','taboofilm','taboo','واحد يوصف الكلمة لفريقه، وفيه كلمات ممنوع يقولها.']]]
 ];
 // تشكيلات جاهزة: [الاسم، الغلاف، ست فئات]
-window.NEWC='driyadh clasico djeddah dksa dmanc drednw dlondon dmadrid dmilan dklass dcairo youtube clans sponge avatar fma simpsons assassin clash rally derbies firstaid idioms laqab qstory holland swiss seasia pirates jurassic kidsmath'.split(' ');
+window.NEWC='listtop driyadh clasico djeddah dksa dmanc drednw dlondon dmadrid dmilan dklass dcairo youtube clans sponge avatar fma simpsons assassin clash rally derbies firstaid idioms laqab qstory holland swiss seasia pirates jurassic kidsmath'.split(' ');
 window.PACKS=[
 ['ليلة ديربي','driyadh',['driyadh','clasico','dmanc','djeddah','dmilan','dksa']],
 ['عيال النت','youtube',['youtube','clans','internet','apps','esports','clash']],
