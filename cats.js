@@ -98,7 +98,8 @@ window.CATDATA=[
 ['closefoot','أقرب رقم كروي','closefoot','close','كل فريق يقول رقم، والأقرب للجواب الصحيح ياخذ النقاط.'],
 ['ballon','الكرة الذهبية','ballon','text','مين أخذها، وبأي سنة.'],
 ['keepers','حراس المرمى','keepers','text','أساطير بين الخشبات الثلاث.'],
-['brstars','نجوم البرازيل','brstars','text','سحرة السامبا من بيليه لليوم.']]],
+['brstars','نجوم البرازيل','brstars','text','سحرة السامبا من بيليه لليوم.'],
+['groupmath','حسبة التأهل','groupmath','text','الفوز بثلاث والتعادل بنقطة، واحسبوها صح.']]],
 ['كلاسيكو وديربي',[
 ['clasico','الريال × برشلونة','clasico','text','الكلاسيكو. نتايج ولقطات ما تنتسى.'],
 ['driyadh','الهلال × النصر','driyadh','text','ديربي الرياض.'],
@@ -132,7 +133,9 @@ window.CATDATA=[
   ['boxing','ملاكمة','boxing','text','أبطال ونزالات.'],['f1','فورمولا 1',15],['tennis','التنس','tennis'],['gym','كمال أجسام','gym'],['esports','رياضات إلكترونية',23],
 ['padel','بادل','padel','text','قوانين وضربات وتاريخ اللعبة.'],
 ['winter','رياضات ثلج وغريبة','winter','text','من الكيرلنغ للباركور.'],
-['rally','راليات وسباقات','rally','text','داكار والدبابات ولومان.']]],
+['rally','راليات وسباقات','rally','text','داكار والدبابات ولومان.'],
+['snookertable','سنوكر','snookertable','text','ألوان الكور وحساب البريك.'],
+['volleycourt','الكرة الطائرة','volleycourt','text','قوانين وأرقام الصالة.']]],
 ['سعوديات',[
 ['ksa','سعوديات',41],['where','وين بالمملكة؟',40],['kings','ملوك السعودية','kings'],['riyadh','الرياض','riyadh'],['west','الغربية','west'],['east','الشرقية','east'],['south','الجنوب','south'],['haram','الحرمين','haram'],['ksabrand','براندات سعودية','ksabrand'],
 ['prov','كمّل المثل',48,'text','نعطيكم أول المثل وأنتم كمّلوه.'],['dial','لهجتنا',75],['food','وش الطبخة؟',72],
@@ -149,7 +152,8 @@ window.CATDATA=[
 ['ksahist','تاريخ المملكة','ksahist','text','من الدرعية لتوحيد المملكة والنفط.'],
 ['ksame','أنا مكان سعودي، وين أنا؟','ksame','clues','أربع تلميحات، والفريقين مع بعض. أول فريق يعرفه ياخذ النقاط.'],
 ['tfksa','صح ولا غلط سعودي','tfksa','tf','نقول معلومة، وتقولون صح ولا غلط. بدون تحويل للفريق الثاني.'],
-['closeksa','أقرب رقم سعودي','closeksa','close','كل فريق يقول رقم، والأقرب للجواب الصحيح ياخذ النقاط.']]],
+['closeksa','أقرب رقم سعودي','closeksa','close','كل فريق يقول رقم، والأقرب للجواب الصحيح ياخذ النقاط.'],
+['riyadhrail','مترو الرياض','riyadhrail','text','المسارات الستة ومحطاتها.']]],
 ['دول عربية',[
 ['kuwait','الكويت','kuwait'],['uae','الإمارات','uae'],['qatar','قطر','qatar'],['bahrain','البحرين','bahrain'],['oman','عُمان','oman'],['jordan','الأردن','jordan'],['egypt','مصر','egypt'],
   ['iraq','العراق','iraq','text','بلاد الرافدين من بابل لليوم.'],
@@ -231,7 +235,12 @@ window.CATDATA=[
 ['youtube','يوتيوب','youtube','text','قنوات وأرقام وأول فيديو بالتاريخ.'],
 ['firstaid','إسعافات أولية','firstaid','text','وش تسوي قبل يوصل الإسعاف. للمعلومة، والطوارئ لها أهلها.'],
 ['idioms','مصطلحات إنجليزية','idioms','text','نعطيكم الجملة، وتقولون معناها.'],
-['laqab','مين لقبه؟','laqab','text','ألقاب من التاريخ والفن.']]],
+['laqab','مين لقبه؟','laqab','text','ألقاب من التاريخ والفن.'],
+['pharaoh','الفراعنة','pharaoh','text','أهرامات ومومياوات وملوك.'],
+['rome','الإمبراطورية الرومانية','rome','text','قيصر والمصارعين والكولوسيوم.'],
+['titanic','التايتانك','titanic','text','السفينة والفيلم.'],
+['apple','أبل وآيفون','apple','text','من جوبز لين آخر الأجهزة.'],
+['photolab','ورشة التصوير','photolab','text','عدسات وإضاءة وضبط الكاميرا.']]],
 ['حول العالم',[
 ['flag','وش هالعلم؟',47,'flag','يطلع لكم علم. لأي دولة؟'],['flagok','وين العلم الصحيح؟','flagok','flagok','أربع نسخ من نفس العلم، وثلاث منها ألوانها متبدّلة. وين الصحيح؟'],
 ['map','من شكلها',46,'map','تشوفون حدود الدولة بس. وش الدولة؟'],
@@ -275,7 +284,10 @@ window.CATDATA=[
 ['seas','بحار ومضايق','seas','text','بحور وخلجان وقنوات.'],
 ['holland','هولندا','holland','text','توليب وسياكل وقنوات.'],
 ['swiss','سويسرا','swiss','text','ساعات وجبال وشوكولاتة.'],
-['seasia','جنوب شرق آسيا','seasia','text','تايلند وماليزيا وإندونيسيا وجيرانها.']]],
+['seasia','جنوب شرق آسيا','seasia','text','تايلند وماليزيا وإندونيسيا وجيرانها.'],
+['nordic','دول الشمال','nordic','text','السويد والنرويج والدنمارك وفنلندا وآيسلندا.'],
+['portugal','البرتغال','portugal','text','بلاد رونالدو والمستكشفين.'],
+['iatagate','كود المطار','iatagate','text','رمز المطار من ثلاث حروف، والمدينة اللي وراه.']]],
 ['أفلام',[
 ['theatre','مسرحيات','theatre'],['film','الأفلام',8],['marvel','مارفل','marvel'],['dc','DC','dc'],['harry','هاري بوتر','harry'],['lotr','سيد الخواتم',65],['starwars','ستار وورز','starwars'],['disney','ديزني وبيكسار','disney'],['egyfilm','أفلام مصرية','egyfilm'],['nolan','أفلام نولان','nolan'],['actors','مين الممثل؟','actors'],['horror','أفلام رعب','horror'],
 ['plot','قصة فيلم أجنبي','plot','text','القصة بسطر واحد. وش الفيلم؟'],
@@ -288,7 +300,8 @@ window.CATDATA=[
 ['fast','فاست آند فيوريس','fast','text','سيارات وعيلة دوم.'],
 ['spidey','سبايدرمان','spidey','text','أفلام الرجل العنكبوت وأعداؤه.'],
 ['pirates','قراصنة الكاريبي','pirates','text','جاك سبارو والسفينة السودا.'],
-['jurassic','جوراسيك بارك','jurassic','text','ديناصورات وجزيرة ومشاكل.']]],
+['jurassic','جوراسيك بارك','jurassic','text','ديناصورات وجزيرة ومشاكل.'],
+['bttfmovie','العودة للمستقبل','bttfmovie','text','مارتي ودوك وآلة الزمن.']]],
 ['مسلسلات',[
 ['tv','مسلسلات عالمية',25],['gulf','مسلسلات عربية',11],['bb','Breaking Bad','bb'],['got','Game of Thrones','got'],['friends','Friends','friends'],['prison','Prison Break','prison'],['stranger','Stranger Things','stranger'],['peaky','Peaky Blinders','peaky'],['babhara','باب الحارة','babhara'],['ertugrul','أرطغرل','ertugrul'],['squid','Squid Game','squid'],['lacasa','La Casa de Papel','lacasa'],['lastofus','The Last of Us','lastofus'],['himym','How I Met Your Mother','himym'],['sherlock','شارلوك','sherlock'],['narcos','Narcos','narcos'],['lost','Lost','lost'],
 ['office','The Office','office'],['bcs','Better Call Saul',67],['dexter','Dexter','dexter'],['vikings','Vikings','vikings'],['twd','The Walking Dead','twd'],['boys','The Boys','boys'],
@@ -330,7 +343,11 @@ window.CATDATA=[
 ['pubg','ببجي','pubg','text','خرايط وأسلحة ومصطلحات.'],
 ['clans','كلانات','clans','text','فالكونز وباور وبيكس وغيرهم.'],
 ['assassin','أساسنز كريد','assassin','text','من ألتايير لين Shadows.'],
-['clash','كلاش أوف كلانز ورويال','clash','text','قرى وأبراج وإكسير.']]],
+['clash','كلاش أوف كلانز ورويال','clash','text','قرى وأبراج وإكسير.'],
+['playst','بلايستيشن','playst','text','أجهزة وحصريات واستديوهات.'],
+['mortal','مورتال كومبات','mortal','text','سكوربيون وسب زيرو وربعهم.'],
+['rlgarage','روكيت ليق','rlgarage','text','سيارات وكورة وبوست.'],
+['bluespeed','سونيك','bluespeed','text','القنفذ الأزرق وربعه.']]],
 ['سيارات وذوق',[
 ['car','السيارات',13],['model','من أي شركة؟',12],['hood','تحت الكبوت',14],['watch','الساعات','watch'],['perfume','العطور','perfume'],['coffee','القهوة','coffee'],['brand','براندات عالمية',73],
 ['sweets','حلا وقهوة','sweets','text','حلويات من كل مكان.'],
@@ -374,7 +391,8 @@ window.CATDATA=[
 ['said','مين قالها؟','said','text','أقوال مشهورة، ومين صاحبها.'],
 ['duo','كمّل الثنائي','duo','text','نعطيكم واحد، وتكمّلون الثاني.'],
 ['thingme','أنا غرض، وش أنا؟','thingme','clues','أربع تلميحات، والفريقين مع بعض. أول فريق يعرفه ياخذ النقاط.'],
-['tools','عدّة مين؟','tools','text','نعطيكم الأدوات، وتقولون المهنة.']]],
+['tools','عدّة مين؟','tools','text','نعطيكم الأدوات، وتقولون المهنة.'],
+['inlineup','مين في الطابور؟','inlineup','text','رتّبوا الواقفين من التلميحات.']]],
 ['للصغار',[
 ['kidsgen','معلومات للصغار',58],['kidsani','حيوانات للصغار','kidsani'],['kidstoon','كرتون للصغار','kidstoon'],
 ['kidsislam','إسلاميات للصغار','kidsislam','text','أسئلة سهلة لعيالكم.'],
@@ -395,7 +413,7 @@ window.CATDATA=[
 ['taboofilm','ممنوع أفلام','taboofilm','taboo','واحد يوصف الكلمة لفريقه، وفيه كلمات ممنوع يقولها.']]]
 ];
 // تشكيلات جاهزة: [الاسم، الغلاف، ست فئات]
-window.NEWC='listtop driyadh clasico djeddah dksa dmanc drednw dlondon dmadrid dmilan dklass dcairo youtube clans sponge avatar fma simpsons assassin clash rally derbies firstaid idioms laqab qstory holland swiss seasia pirates jurassic kidsmath'.split(' ');
+window.NEWC='snookertable volleycourt iatagate photolab groupmath riyadhrail bttfmovie rlgarage bluespeed inlineup pharaoh rome titanic apple nordic portugal playst mortal listtop driyadh clasico djeddah dksa dmanc drednw dlondon dmadrid dmilan dklass dcairo youtube clans sponge avatar fma simpsons assassin clash rally derbies firstaid idioms laqab qstory holland swiss seasia pirates jurassic kidsmath'.split(' ');
 window.PACKS=[
 ['ليلة ديربي','driyadh',['driyadh','clasico','dmanc','djeddah','dmilan','dksa']],
 ['عيال النت','youtube',['youtube','clans','internet','apps','esports','clash']],
